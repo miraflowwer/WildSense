@@ -27,7 +27,6 @@ dist-ssr
 .env
 .env.*
 
-# Personal hackathon media. Only the walkthrough and its player belong in Git.
+# Personal hackathon media. Only the compressed walkthrough clip belongs in Git.
 hackathon-documentation/*
 !hackathon-documentation/demo-vid.mp4
-!hackathon-documentation/index.html
