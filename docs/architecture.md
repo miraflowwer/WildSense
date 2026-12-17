@@ -1,13 +1,13 @@
 # How the static demo works
 
-A single Vite build produces the site in `dist/`. Every script, style, map layer and video used by the app loads from the same site. Relative asset paths let the build run at the site root or under `/WildSense/`. The walkthrough in the README stays outside the site bundle.
+A single Vite build produces the site in `dist/`. Every script, style, map layer and asset used by the app loads from the same site. Relative asset paths let the build run at the site root or under `/WildSense/`.
 
 ## Follow one alert
 
-1. [Demo data](../src/data/demoData.ts) defines the locations, farms, sensors and eight detections. [Scenario setup](../src/data/scenario.ts) supplies the roster, sample notifications and prior actions.
-2. The [risk engine](../src/engine/riskEngine.ts) returns a score, a level, point contributions and any uncertainty warning. Manual entries use the same function.
-3. The [store](../src/store/store.tsx) keeps the events and review history in memory. [Selectors](../src/store/selectors.ts) filter the events and sort by descending score, then by most recent timestamp.
-4. [Leaflet](../src/lib/scenarioMap.ts) draws the scenario on a local illustration. The alert panel reads the selected record. The [tour](../src/components/DemoTour.tsx) guides the visitor through these same controls.
+1. [Demo data](../src/shared/data/demoData.ts) defines the locations, farms, sensors and eight detections. [Scenario setup](../src/shared/data/scenario.ts) supplies the roster, sample notifications and prior actions.
+2. The [risk engine](../src/features/alerts/engine/riskEngine.ts) returns a score, a level, point contributions and any uncertainty warning. Manual entries use the same function.
+3. The [store](../src/shared/store/store.tsx) keeps the events and review history in memory. [Selectors](../src/shared/store/selectors.ts) filter the events and sort by descending score, then by most recent timestamp.
+4. [Leaflet](../src/features/map/scenarioMap.ts) draws the scenario on a local illustration. The alert panel reads the selected record. The [tour](../src/shared/components/DemoTour.tsx) guides the visitor through these same controls.
 5. The SMS simulator previews a zone message with fictional recipients and fixed delivery results. The outcome form records a decision for the session.
 
 ## What persists
@@ -18,7 +18,7 @@ On desktop, **Open team view** opens a second tab as K. Rao. When both tabs are 
 
 ## Publishing the archive
 
-GitHub Pages uses GitHub Actions as its source. Each push to `main` starts the [publishing workflow](../.github/workflows/pages.yml). It installs dependencies from the npm lockfile, runs verification, adds the standalone recording player to `dist/walkthrough/` and publishes `dist/`. The app loads independently of the recording.
+GitHub Pages uses GitHub Actions as its source. Each push to `main` starts the [publishing workflow](../.github/workflows/pages.yml). It installs dependencies from the npm lockfile, runs verification and publishes `dist/`.
 
 The [deployment history](https://github.com/miraflowwer/WildSense/deployments) shows which commit is live. To republish the same code, run **Publish WildSense to GitHub Pages** manually from `main`. No scheduled jobs run.
 

@@ -25,4 +25,4 @@ Unknown movement contributes zero movement points and subtracts eight additional
 
 The engine limits the final result to 0–100. Low risk covers 0–39, medium covers 40–69 and high starts at 70. The ranger chooses the response.
 
-See the [configuration](../src/engine/config.ts), [calculation](../src/engine/riskEngine.ts) and [regression test](../tests/risk.test.mjs) for the exact rules and boundary checks.
+See the [configuration](../src/features/alerts/engine/config.ts), [calculation](../src/features/alerts/engine/riskEngine.ts) and [regression test](../tests/risk.test.mjs) for the exact rules and boundary checks.
