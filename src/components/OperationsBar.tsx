@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useGahm } from '../store/storeContext'
-import { useI18n } from '../i18n/I18nContext'
+import { useI18n } from '../i18n/context'
 
 const ACTIVE_STATUSES = ['awaiting_review', 'under_review', 'monitoring', 'escalated']
 

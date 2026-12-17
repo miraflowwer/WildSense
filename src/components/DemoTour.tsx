@@ -5,6 +5,7 @@ import { useGahm } from '../store/storeContext'
 
 interface DemoTourProps {
   runTour: boolean
+  onShowTab: (tab: 'map' | 'alerts') => void
   onFinishTour: () => void
   showNotifications?: boolean
   setShowNotifications?: (show: boolean) => void
@@ -108,7 +109,7 @@ const STEPS: Step[] = [
       <div className="space-y-1.5">
         <div className="text-sm font-bold text-neutral-900">On-Duty Sector Roster</div>
         <p className="text-xs leading-relaxed text-neutral-600">
-          The Team tab displays the live roster of rangers on duty across reserve sectors, tracking patrol coverage and real-time status.
+          The Team tab displays the simulated roster of rangers on duty across reserve sectors, tracking patrol coverage and real-time status.
         </p>
       </div>
     ),
@@ -122,7 +123,7 @@ const STEPS: Step[] = [
       <div className="space-y-1.5">
         <div className="text-sm font-bold text-neutral-900">Real-Time Team Notifications</div>
         <p className="text-xs leading-relaxed text-neutral-600">
-          Notice the live feed update from <strong>K. Rao</strong> in the Masinagudi sector. The notification bell gives you instant visibility when fellow rangers claim incidents, dispatch patrols, or broadcast warnings.
+          Notice the demo feed update from <strong>K. Rao</strong> in the Masinagudi sector. The notification bell gives you instant visibility when fellow rangers claim incidents, dispatch patrols, or broadcast warnings.
         </p>
       </div>
     ),
@@ -148,6 +149,7 @@ const STEPS: Step[] = [
 
 export default function DemoTour({
   runTour,
+  onShowTab,
   onFinishTour,
   showNotifications,
   setShowNotifications,
@@ -167,12 +169,9 @@ export default function DemoTour({
     }
   }, [runTour])
 
-  // Auto-inject tutorial events if tour is running but sample events are missing from state
   useEffect(() => {
-    if (runTour && (!evt1042 || !evt1045)) {
-      dispatch({ type: 'START_TUTORIAL' })
-    }
-  }, [runTour, evt1042, evt1045, dispatch])
+    if (runTour) onShowTab(stepIndex < 2 ? 'map' : 'alerts')
+  }, [runTour, stepIndex, onShowTab])
 
   // Synchronize workspace UI state so required DOM targets exist and are enabled for stepIndex
   useEffect(() => {
@@ -481,6 +480,7 @@ export default function DemoTour({
         backgroundColor: '#ffffff',
         overlayColor: 'rgba(0, 0, 0, 0.45)',
         showProgress: true,
+        buttons: ['back', 'skip', 'primary'],
         skipBeacon: true,
         zIndex: 10000,
         overlayClickAction: false,

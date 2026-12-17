@@ -7,15 +7,14 @@ import {
   WEATHER_FACTOR,
   WEATHER_DESCRIPTIONS,
   GROUP_SIZE_POINTS,
-  MAX_GROUP_SIZE_POINTS,
+  WEIGHTS,
   type RiskThresholds,
-} from './config'
+} from './config.ts'
 import type {
   RiskLevel,
   ContributionReason,
   Uncertainty,
   UncertaintyWarning,
-  DetectionEvent,
 } from '../types'
 
 export interface RiskInput {
@@ -27,7 +26,6 @@ export interface RiskInput {
   movementKnown: boolean
   historical_incidents_nearby: number
   weather_condition: string
-  trailLength: number
   hour: number
 }
 
@@ -51,10 +49,10 @@ export function computeRisk(
   const d = input.distance_to_farm_km
   const proximity =
     d <= 1
-      ? 25
+      ? WEIGHTS.proximity
       : d >= MAX_PROXIMITY_KM
         ? 0
-        : Math.round((25 * (MAX_PROXIMITY_KM - d)) / (MAX_PROXIMITY_KM - 1))
+        : Math.round((WEIGHTS.proximity * (MAX_PROXIMITY_KM - d)) / (MAX_PROXIMITY_KM - 1))
   if (proximity > 0) {
     reasons.push({
       key: 'proximity',
@@ -66,7 +64,7 @@ export function computeRisk(
 
   const movement = input.movementKnown
     ? input.movement_toward_farm
-      ? 20
+      ? WEIGHTS.movement
       : 6
     : 0
   if (movement > 0) {
@@ -93,7 +91,7 @@ export function computeRisk(
     })
   }
 
-  const history = Math.min(15, input.historical_incidents_nearby * 5)
+  const history = Math.min(WEIGHTS.history, input.historical_incidents_nearby * 5)
   if (history > 0) {
     reasons.push({
       key: 'history',
@@ -109,7 +107,7 @@ export function computeRisk(
   const inPeak =
     (hour >= TIME_WINDOWS.duskStart && hour < TIME_WINDOWS.duskEnd) ||
     (hour >= TIME_WINDOWS.dawnStart && hour < TIME_WINDOWS.dawnEnd)
-  const timeOfDay = inPeak ? 10 : 3
+  const timeOfDay = inPeak ? WEIGHTS.timeOfDay : 3
   if (timeOfDay > 0) {
     reasons.push({
       key: inPeak ? 'time_peak' : 'time_outside',
@@ -122,8 +120,8 @@ export function computeRisk(
   }
 
   const group = Math.min(
-    MAX_GROUP_SIZE_POINTS,
-    GROUP_SIZE_POINTS[input.estimated_count] ?? MAX_GROUP_SIZE_POINTS,
+    WEIGHTS.groupSize,
+    GROUP_SIZE_POINTS[input.estimated_count] ?? WEIGHTS.groupSize,
   )
   if (group > 0) {
     reasons.push({
@@ -170,9 +168,11 @@ export function computeRisk(
       key: 'uncertainty',
       label: 'Data uncertainty adjustment',
       points: -penalty,
-      description: warnings.length
-        ? 'Risk uncertain: recent movement data is unavailable. Manual review recommended.'
-        : 'Missing or uncertain data',
+      description: [
+        warnings.includes('recentMovement') && 'Recent movement data is unavailable.',
+        warnings.includes('lowConfidence') && 'Detection confidence is low.',
+        'Manual review recommended.',
+      ].filter(Boolean).join(' '),
     })
   }
 
@@ -191,16 +191,4 @@ export function computeRisk(
     reasons,
     uncertainty,
   }
-}
-
-export function suggestNextAction(
-  event: Pick<DetectionEvent, 'risk_level' | 'risk_score'>,
-): string {
-  if (event.risk_level === 'high') {
-    return 'Contact the nearest ranger unit and prepare a community SMS warning.'
-  }
-  if (event.risk_level === 'medium') {
-    return 'Add to monitoring; schedule a field check.'
-  }
-  return 'Log event; no action needed.'
 }

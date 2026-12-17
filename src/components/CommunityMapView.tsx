@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import { addScenarioMap } from '../lib/scenarioMap'
 import { zones, farmZones, communities, sensors } from '../data/demoData'
 import type { ZonePolygon, FarmZone, Community, Sensor, CorridorActivityZone, RiskLevel } from '../types'
 
 interface CommunityMapViewProps {
   corridorActivity?: CorridorActivityZone[]
-  onSubscribeForCommunity?: (communityName: string) => void
 }
 
 interface SectorInfo {
@@ -55,7 +55,6 @@ const DEFAULT_SECTORS: SectorInfo[] = [
 
 export default function CommunityMapView({
   corridorActivity,
-  onSubscribeForCommunity,
 }: CommunityMapViewProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<L.Map | null>(null)
@@ -99,11 +98,7 @@ export default function CommunityMapView({
     })
     mapRef.current = map
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 18,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    }).addTo(map)
+    addScenarioMap(map)
 
     const staticGroup = L.layerGroup().addTo(map)
     const bufferGroup = L.layerGroup().addTo(map)
@@ -310,7 +305,7 @@ export default function CommunityMapView({
 
   return (
     <div
-      data-lenis-prevent
+
       className="relative flex flex-col rounded-3xl border border-[#E8E2D5] bg-[#FDFBF7] shadow-lg overflow-hidden"
     >
       {/* Map Control Bar */}
@@ -390,11 +385,11 @@ export default function CommunityMapView({
             <span>Public Corridor View</span>
           </div>
           <p className="mt-0.5 text-[10px] leading-tight text-neutral-600">
-            Sanitized aggregate zones. Precise GPS telemetry quarantined under WLPA 1972 Schedule I protection.
+            These simulated zones show the highest active risk near each community.
           </p>
         </div>
 
-        {/* Floating Live Sector Advisory Card */}
+        {/* Sector advisory */}
         {activeInfo && (
           <div className="absolute bottom-3 right-3 left-3 sm:left-auto sm:max-w-sm z-[400] rounded-2xl border border-[#E8E2D5] bg-white/95 p-4 shadow-xl backdrop-blur-md space-y-2.5">
             <div className="flex items-start justify-between gap-2 border-b border-neutral-100 pb-2">
@@ -417,15 +412,6 @@ export default function CommunityMapView({
               <span className="text-[11px] text-neutral-500">
                 Active alerts: <strong className="text-neutral-900">{activeInfo.count}</strong>
               </span>
-              {onSubscribeForCommunity && (
-                <button
-                  type="button"
-                  onClick={() => onSubscribeForCommunity(activeInfo.community)}
-                  className="rounded-lg bg-emerald-800 px-3 py-1.5 text-xs font-bold text-white shadow-2xs hover:bg-emerald-900 transition-colors"
-                >
-                  Get SMS Alerts →
-                </button>
-              )}
             </div>
           </div>
         )}

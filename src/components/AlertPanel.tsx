@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useGahm } from '../store/storeContext'
-import { useI18n } from '../i18n/I18nContext'
+import { useI18n } from '../i18n/context'
+import { formatEventTime } from '../engine/geo'
 import { LOCALE_IDS } from '../i18n'
 import {
   reasonDescription,
@@ -21,16 +22,6 @@ const STATUS_PILL: Record<string, string> = {
   escalated: 'bg-red-100 text-red-800',
   dismissed: 'bg-neutral-200 text-neutral-700',
   resolved: 'bg-emerald-100 text-emerald-800',
-}
-
-function fmtTime(iso: string, locale: string) {
-  const d = new Date(iso)
-  return d.toLocaleString(locale, {
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
 }
 
 function signed(points: number) {
@@ -95,7 +86,7 @@ function AlertPanel({
           <div>
             <h2 className="text-lg font-extrabold text-neutral-900">{speciesName(catalog, event.species)}</h2>
             <p className="text-xs text-neutral-500">
-              {fmtTime(event.timestamp, LOCALE_IDS[lang])} · {event.sensor_zone} ·{' '}
+              {formatEventTime(event.timestamp, LOCALE_IDS[lang])} · {event.sensor_zone} ·{' '}
               {t('common.animals', {
                 count: event.estimated_count,
                 plural: event.estimated_count === 1 ? '' : 's',
@@ -162,7 +153,7 @@ function AlertPanel({
 
           <section className="space-y-1.5 rounded-lg border border-neutral-300 bg-white p-3 text-xs text-neutral-700 shadow-2xs">
             <div>
-              <span className="font-bold text-neutral-900">{t('alertPanel.distanceFromCommunity')}</span>{' '}
+              <span className="font-bold text-neutral-900">{t('alertPanel.distanceToFarm')}</span>{' '}
               {event.distance_to_farm_km.toFixed(1)} km
             </div>
             <div>
@@ -215,7 +206,7 @@ function AlertPanel({
             <p className="text-[11px] font-semibold text-neutral-600">
               {t('alertPanel.rangerContacted', {
                 owner: event.owner || state.rangerName,
-                time: fmtTime(event.rangerContactedAt, LOCALE_IDS[lang]),
+                time: formatEventTime(event.rangerContactedAt, LOCALE_IDS[lang]),
               })}
             </p>
           ) : null}
@@ -233,7 +224,7 @@ function AlertPanel({
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="font-bold text-neutral-900">{entry.actor}</span>
                       <span className="text-[10px] text-neutral-400">
-                        {fmtTime(entry.at, LOCALE_IDS[lang])}
+                        {formatEventTime(entry.at, LOCALE_IDS[lang])}
                       </span>
                     </div>
                     <p className="text-[11px] text-neutral-700 leading-tight mt-0.5">{entry.action}</p>

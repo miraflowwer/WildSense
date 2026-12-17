@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import { addScenarioMap } from '../lib/scenarioMap'
 import { zones, farmZones, communities } from '../data/demoData'
-import { useI18n } from '../i18n/I18nContext'
+import { useI18n } from '../i18n/context'
 import type { ZonePolygon, FarmZone, Community } from '../types'
 
 interface LocationPickerProps {
@@ -32,11 +33,7 @@ function LocationPickerMap({ initial = null, onConfirm, onClose }: LocationPicke
     const map = L.map(el)
     mapRef.current = map
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    }).addTo(map)
+    addScenarioMap(map)
 
     const staticGroup = L.layerGroup().addTo(map)
 

@@ -7,9 +7,9 @@ import type {
   Sensor,
   ZonePolygon,
 } from '../types'
-import { computeRisk } from '../engine/riskEngine'
-import { thresholdsForZone } from '../engine/config'
-import { haversineKm } from '../engine/geo'
+import { computeRisk } from '../engine/riskEngine.ts'
+import { thresholdsForZone } from '../engine/config.ts'
+import { haversineKm } from '../engine/geo.ts'
 
 export const USER = { name: 'Ranger Demo' }
 
@@ -263,7 +263,6 @@ export function buildDemoState(): DetectionEvent[] {
         movementKnown: raw.movementKnown,
         historical_incidents_nearby: raw.historical_incidents_nearby,
         weather_condition: raw.weather_condition,
-        trailLength: trail.length,
         hour: new Date(raw.timestamp).getUTCHours(),
       },
       thresholdsForZone(raw.sensor_zone),
@@ -323,5 +322,3 @@ export function nearestCommunityName(position: { lat: number; lng: number }): st
   }
   return best
 }
-
-export const events: DetectionEvent[] = buildDemoState()

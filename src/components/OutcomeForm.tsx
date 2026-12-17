@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useGahm } from '../store/storeContext'
-import { useI18n } from '../i18n/I18nContext'
+import { useI18n } from '../i18n/context'
 import type { TKey } from '../i18n/catalog-en'
 import type { DetectionEvent } from '../types'
 

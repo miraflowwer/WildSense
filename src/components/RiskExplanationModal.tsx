@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { useI18n } from '../i18n/I18nContext'
+import { useI18n } from '../i18n/context'
+import { WEIGHTS } from '../engine/config'
 import logoImg from '../img/logo.png'
 
 interface RiskExplanationModalProps {
@@ -68,7 +69,7 @@ export default function RiskExplanationModal({ onClose }: RiskExplanationModalPr
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold text-neutral-900">{t('riskExplain.signal1Title')}</span>
                 <span className="rounded-md bg-emerald-100 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-800">
-                  {t('riskExplain.weight', { n: 20 })}
+                  {t('riskExplain.weight', { n: WEIGHTS.movement })}
                 </span>
               </div>
               <p className="mt-1 text-xs text-neutral-600">{t('riskExplain.signal1Body')}</p>
@@ -78,7 +79,7 @@ export default function RiskExplanationModal({ onClose }: RiskExplanationModalPr
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold text-neutral-900">{t('riskExplain.signal2Title')}</span>
                 <span className="rounded-md bg-emerald-100 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-800">
-                  {t('riskExplain.weight', { n: 25 })}
+                  {t('riskExplain.weight', { n: WEIGHTS.proximity })}
                 </span>
               </div>
               <p className="mt-1 text-xs text-neutral-600">{t('riskExplain.signal2Body')}</p>
@@ -88,7 +89,7 @@ export default function RiskExplanationModal({ onClose }: RiskExplanationModalPr
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold text-neutral-900">{t('riskExplain.signal3Title')}</span>
                 <span className="rounded-md bg-emerald-100 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-800">
-                  {t('riskExplain.weight', { n: 15 })}
+                  {t('riskExplain.weight', { n: WEIGHTS.history })}
                 </span>
               </div>
               <p className="mt-1 text-xs text-neutral-600">{t('riskExplain.signal3Body')}</p>
@@ -98,7 +99,7 @@ export default function RiskExplanationModal({ onClose }: RiskExplanationModalPr
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold text-neutral-900">{t('riskExplain.signal4Title')}</span>
                 <span className="rounded-md bg-emerald-100 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-800">
-                  {t('riskExplain.weight', { n: 5 })}
+                  {t('riskExplain.weight', { n: WEIGHTS.weather })}
                 </span>
               </div>
               <p className="mt-1 text-xs text-neutral-600">{t('riskExplain.signal4Body')}</p>
@@ -108,7 +109,7 @@ export default function RiskExplanationModal({ onClose }: RiskExplanationModalPr
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold text-neutral-900">{t('riskExplain.signal5Title')}</span>
                 <span className="rounded-md bg-emerald-100 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-800">
-                  {t('riskExplain.weight', { n: 10 })}
+                  {t('riskExplain.weight', { n: WEIGHTS.timeOfDay })}
                 </span>
               </div>
               <p className="mt-1 text-xs text-neutral-600">{t('riskExplain.signal5Body')}</p>
@@ -122,11 +123,11 @@ export default function RiskExplanationModal({ onClose }: RiskExplanationModalPr
           <ul className="mt-1.5 grid gap-2 text-xs text-neutral-600 sm:grid-cols-2">
             <li className="flex items-center justify-between">
               <span>{t('riskExplain.speciesFactor')}</span>
-              <span className="font-mono font-bold text-neutral-800">+15 pts</span>
+              <span className="font-mono font-bold text-neutral-800">+{WEIGHTS.species} pts</span>
             </li>
             <li className="flex items-center justify-between">
               <span>{t('riskExplain.groupFactor')}</span>
-              <span className="font-mono font-bold text-neutral-800">+10 pts</span>
+              <span className="font-mono font-bold text-neutral-800">+{WEIGHTS.groupSize} pts</span>
             </li>
           </ul>
         </div>

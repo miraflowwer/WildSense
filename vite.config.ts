@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: './',
   plugins: [react(), tailwindcss()],
   build: {
     rolldownOptions: {
@@ -16,24 +17,9 @@ export default defineConfig({
               priority: 100,
             },
             {
-              name: 'supabase',
-              test: /node_modules[\\/]@supabase[\\/]/,
-              priority: 90,
-            },
-            {
-              name: 'motion',
-              test: /node_modules[\\/](gsap|lenis)[\\/]/,
-              priority: 80,
-            },
-            {
               name: 'joyride',
               test: /node_modules[\\/](react-joyride|@floating-ui|@gilbarbara|is-lite|react-innertext|scrollparent|scroll|@fastify)[\\/]/,
               priority: 70,
-            },
-            {
-              name: 'katex',
-              test: /node_modules[\\/]katex[\\/]/,
-              priority: 65,
             },
           ],
         },

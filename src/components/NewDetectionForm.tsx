@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useGahm } from '../store/storeContext'
-import { useI18n } from '../i18n/I18nContext'
+import { useI18n } from '../i18n/context'
 import { speciesName, weatherName } from '../i18n/helpers'
 import {
   SPECIES_IMPACT,
@@ -70,7 +70,6 @@ function NewDetectionForm({ onClose }: NewDetectionFormProps) {
         movementKnown: true,
         historical_incidents_nearby: 0,
         weather_condition: weather,
-        trailLength: 1,
         hour: new Date(timestamp).getUTCHours(),
       },
       thresholdsForZone('Manual Detection'),

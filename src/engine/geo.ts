@@ -31,19 +31,17 @@ function two(n: number): string {
   return String(n).padStart(2, '0')
 }
 
-export function formatTime(iso: string): string {
-  const d = new Date(iso)
-  return `${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`
-}
-
-const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-
-export function formatLocalTime(iso: string): string {
-  const d = new Date(iso)
-  return `${DAY_NAMES[d.getUTCDay()]} ${formatTime(iso)}`
+export function formatEventTime(iso: string, locale: string) {
+  return new Date(iso).toLocaleString(locale, {
+    timeZone: 'UTC',
+    timeZoneName: 'short',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
 }
 
 export function formatUtcClock(d: Date = new Date()): string {
   return `${two(d.getUTCHours())}:${two(d.getUTCMinutes())}:${two(d.getUTCSeconds())} UTC`
 }
-

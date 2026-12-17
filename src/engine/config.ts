@@ -42,7 +42,7 @@ export function thresholdsForZone(sensorZone: string): RiskThresholds {
 export const MAX_PROXIMITY_KM = 12
 
 export const SPECIES_IMPACT: Record<string, number> = {
-  elephant: 15,
+  elephant: WEIGHTS.species,
   tiger: 14,
   snow_leopard: 13,
   leopard: 13,
@@ -69,8 +69,8 @@ export const TIME_WINDOWS = {
 } as const
 
 export const WEATHER_FACTOR: Record<string, number> = {
-  dry_season: 5,
-  post_monsoon: 5,
+  dry_season: WEIGHTS.weather,
+  post_monsoon: WEIGHTS.weather,
   pre_monsoon: 4,
   clear: 3,
   monsoon: 2,
@@ -108,5 +108,3 @@ export const GROUP_SIZE_POINTS: Record<number, number> = {
   5: 8,
   6: 9,
 }
-
-export const MAX_GROUP_SIZE_POINTS = 10

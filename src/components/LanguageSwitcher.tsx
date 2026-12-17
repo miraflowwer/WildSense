@@ -1,4 +1,5 @@
-import { LANGS, LANG_NAMES, useI18n } from '../i18n/I18nContext'
+import { LANGS, LANG_NAMES } from '../i18n'
+import { useI18n } from '../i18n/context'
 
 const baseBtn =
   'min-h-[36px] rounded-md px-2.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 disabled:cursor-not-allowed disabled:opacity-40'

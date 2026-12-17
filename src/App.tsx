@@ -1,12 +1,10 @@
 import { lazy, Suspense, useEffect, useState, useRef } from 'react'
-import { useAuth } from './auth/authContext'
 import { useGahm } from './store/storeContext'
 import { findById } from './store/selectors'
 import { formatUtcClock } from './engine/geo'
-import { useI18n } from './i18n/I18nContext'
+import { useI18n } from './i18n/context'
 import { LOCALE_IDS } from './i18n'
 import LandingView from './components/LandingView'
-import SetPassword from './components/SetPassword'
 import OperationsBar from './components/OperationsBar'
 import FiltersBar from './components/FiltersBar'
 import AlertList from './components/AlertList'
@@ -18,27 +16,21 @@ import LanguageSwitcher from './components/LanguageSwitcher'
 
 import EthicsModal from './components/EthicsModal'
 import RiskExplanationModal from './components/RiskExplanationModal'
-import AuthView from './components/AuthView'
 import logoImg from './img/logo.png'
 
 const MapView = lazy(() => import('./components/MapView'))
 const NewDetectionForm = lazy(() => import('./components/NewDetectionForm'))
 
-function isEmailAddress(val: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim())
-}
-
 function fmtNotificationTime(iso: string, locale: string) {
   try {
     const d = new Date(iso)
-    return d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })
+    return d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short' })
   } catch {
     return iso
   }
 }
 
 function App() {
-  const { mode, user, serverReachable, isBooting, passwordRecovery, signOut } = useAuth()
   const { state, dispatch } = useGahm()
   const { t, lang } = useI18n()
 
@@ -47,23 +39,17 @@ function App() {
   // Teammate window: adopt the assigned sector identity so live actions, the shared
   // audit trail, and the notification feed attribute work to the right ranger.
   useEffect(() => {
-    if (mode === 'demo' && isTeammate) {
+    if (isTeammate) {
       dispatch({ type: 'SET_RANGER_NAME', name: 'K. Rao' })
     }
-  }, [mode, isTeammate, dispatch])
+  }, [isTeammate, dispatch])
 
-  const rawRangerName = state.rangerName.trim() || user?.name || ''
-  const displayRangerName = isTeammate
-    ? 'K. Rao (Masinagudi)'
-    : rawRangerName && !isEmailAddress(rawRangerName)
-      ? rawRangerName
-      : (user?.email ? user.email.split('@')[0] : '') || 'Ranger'
+  const displayRangerName = isTeammate ? 'K. Rao (Masinagudi)' : state.rangerName
 
   const [adding, setAdding] = useState(false)
   const [showEthics, setShowEthics] = useState(false)
   const [showRiskModal, setShowRiskModal] = useState(false)
-  const [showLanding, setShowLanding] = useState(false)
-  const [showAuthPage, setShowAuthPage] = useState(false)
+  const [showLanding, setShowLanding] = useState(!isTeammate)
   const [runTour, setRunTour] = useState(false)
   const [showNotifications, setShowNotifications] = useState(false)
   const [showOverflowMenu, setShowOverflowMenu] = useState(false)
@@ -106,78 +92,30 @@ function App() {
     return () => document.removeEventListener('mousedown', handleOutside)
   }, [])
 
-  // Auto-play guided tour for first-time logged-in users upon sign up (unless teammate mode)
-  useEffect(() => {
-    if (isBooting || mode !== 'user' || !user?.email || isTeammate) return
-    const tourKey = `gahm_tour_played_${user.email.toLowerCase()}`
-    const justSignedUp = sessionStorage.getItem('gahm_just_signed_up') === 'true'
-    if (justSignedUp || !localStorage.getItem(tourKey)) {
-      sessionStorage.removeItem('gahm_just_signed_up')
-      localStorage.setItem(tourKey, 'true')
-      dispatch({ type: 'START_TUTORIAL' })
-      setRunTour(true)
-    }
-  }, [mode, user?.email, isBooting, dispatch, isTeammate])
-
-  // Start tour in demo mode by default (unless teammate mode)
-  useEffect(() => {
-    if (mode === 'demo' && !isTeammate) {
-      setRunTour(true)
-    }
-  }, [mode, isTeammate])
-
   const handleStartTour = () => {
-    if (mode === 'demo') {
-      dispatch({ type: 'RESET_DEMO' })
-    } else {
-      dispatch({ type: 'START_TUTORIAL' })
-    }
+    dispatch({ type: 'RESET_DEMO' })
+    setMobileTab('map')
+    setShowLanding(false)
     setRunTour(true)
   }
 
   const handleFinishTour = () => {
     setRunTour(false)
-    if (mode === 'user' && state.inTutorial) {
-      dispatch({ type: 'FINISH_TUTORIAL' })
-    }
+    if (state.sms.openEventId) dispatch({ type: 'CLOSE_SMS' })
   }
 
   const handleOpenTeamView = () => {
     if (typeof window !== 'undefined') {
       const url = window.location.origin + window.location.pathname + '?teammate'
-      window.open(url, '_blank')
+      window.open(url, '_blank', 'noopener')
     }
   }
 
-  if (isBooting) {
-    return (
-      <div className="flex h-dvh flex-col items-center justify-center gap-4 bg-neutral-950 text-white">
-        <img src={logoImg} alt="WildSense Logo" className="h-16 w-16 animate-pulse object-contain rounded-2xl shadow-xl" />
-        <div className="text-sm font-semibold tracking-wide text-neutral-300">
-          {t('app.boot')}
-        </div>
-      </div>
-    )
-  }
-
-  if (passwordRecovery && mode !== 'demo') {
-    return <SetPassword />
-  }
-
-  if (!mode) {
-    return showAuthPage ? (
-      <AuthView onBackToLanding={() => setShowAuthPage(false)} />
-    ) : (
-      <LandingView />
-    )
-  }
-
   if (showLanding) {
-    return <LandingView onReturnToDashboard={() => setShowLanding(false)} />
+    return <LandingView onStartTour={handleStartTour} onExplore={() => setShowLanding(false)} />
   }
 
   const selected = state.selectedId ? findById(state.events, state.selectedId) : undefined
-  const demoMode = mode === 'demo'
   const unreadCount = state.notifications.filter((n) => !n.read).length
 
   return (
@@ -185,6 +123,7 @@ function App() {
       <DemoTour
         runTour={runTour}
         onFinishTour={handleFinishTour}
+        onShowTab={setMobileTab}
         showNotifications={showNotifications}
         setShowNotifications={setShowNotifications}
       />
@@ -197,13 +136,13 @@ function App() {
             {t('app.teammateBanner', { persona: 'K. Rao — Masinagudi sector' })}
           </span>
           <span className="rounded bg-sky-800 px-2 py-0.5 text-[10px] font-bold text-sky-200 uppercase">
-            Live Sync Active
+            Local demo
           </span>
         </div>
       ) : null}
 
       {/* Header */}
-      <header className="relative z-[1200] flex h-14 shrink-0 items-center justify-between border-b border-neutral-800 bg-neutral-950 px-4 text-white">
+      <header className="relative z-[1200] flex h-14 shrink-0 items-center justify-between border-b border-neutral-800 bg-neutral-950 px-2 sm:px-4 text-white">
         {/* Left: Brand & Status */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
@@ -214,48 +153,44 @@ function App() {
               className="group flex items-center gap-2.5 rounded-lg py-1 px-1 -ml-1 text-base font-extrabold tracking-tight text-white transition-colors hover:text-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 sm:text-lg"
             >
               <img src={logoImg} alt="WildSense Logo" className="h-7 w-7 object-contain rounded-lg shadow-xs shrink-0 transition-transform group-hover:scale-105" />
-              <span>WildSense</span>
+              <span className="hidden sm:inline">WildSense</span>
             </button>
-            <span className="hidden text-xs font-medium text-neutral-400 sm:inline">
+            <span className="hidden text-xs font-medium text-neutral-400 2xl:inline">
               {t('app.brandTagline')}
             </span>
           </div>
 
           <span
-            className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-              demoMode
-                ? 'bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/40 ring-inset'
-                : 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40 ring-inset'
-            }`}
+            className="inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/40 ring-inset"
           >
-            {demoMode ? t('app.demoMode') : t('app.liveMode')}
+            {t('app.demoMode')}
           </span>
 
-          <span className="hidden items-center gap-1.5 font-mono text-xs text-neutral-400 md:inline-flex" aria-live="polite">
+          <span className="hidden items-center gap-1.5 font-mono text-xs text-neutral-400 xl:inline-flex" aria-live="polite">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" aria-hidden="true" />
             <span>{formatUtcClock(now)}</span>
           </span>
         </div>
 
         {/* Right Nav / Actions */}
-        <nav aria-label={t('app.navLabel')} className="flex items-center gap-2 sm:gap-2.5">
+        <nav aria-label={t('app.navLabel')} className="flex items-center gap-1 sm:gap-2.5">
           {/* Primary Action: Log detection */}
           <button
             type="button"
             onClick={() => setAdding(true)}
             aria-label={t('app.logDetectionAria')}
-            className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-emerald-800 active:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-emerald-700 px-2 sm:px-3 py-1.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-emerald-800 active:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             {t('app.logDetection')}
           </button>
 
           {/* Open Team View (Presenter 2-window demo launcher) */}
-          {demoMode && !isTeammate ? (
+          {!isTeammate && 'BroadcastChannel' in window ? (
             <button
               type="button"
               onClick={handleOpenTeamView}
               aria-label={t('app.openTeamViewAria')}
-              className="hidden min-h-[40px] items-center justify-center rounded-lg border border-sky-500/50 bg-sky-950/60 px-2.5 py-1.5 text-xs font-medium text-sky-300 transition-colors hover:bg-sky-900/80 hover:text-sky-200 lg:inline-flex"
+              className="hidden min-h-[40px] items-center justify-center rounded-lg border border-sky-500/50 bg-sky-950/60 px-2.5 py-1.5 text-xs font-medium text-sky-300 transition-colors hover:bg-sky-900/80 hover:text-sky-200 xl:inline-flex"
             >
               👥 {t('app.openTeamView')}
             </button>
@@ -285,7 +220,7 @@ function App() {
             {showNotifications ? (
               <div
                 data-tour="notif-popover"
-                className="absolute right-0 top-12 z-[1250] w-80 max-w-[90vw] rounded-xl border border-neutral-700 bg-neutral-900 p-3 text-white shadow-2xl space-y-2"
+                className="fixed right-2 top-14 sm:absolute sm:right-0 sm:top-12 z-[1250] w-80 max-w-[90vw] rounded-xl border border-neutral-700 bg-neutral-900 p-3 text-white shadow-2xl space-y-2"
               >
                 <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
                   <span className="text-xs font-bold">{t('notifications.title')}</span>
@@ -341,11 +276,13 @@ function App() {
             ) : null}
           </div>
 
-          <LanguageSwitcher variant="header" />
+          <div className="hidden lg:block">
+            <LanguageSwitcher variant="header" />
+          </div>
 
           {/* User Profile Indicator */}
           <span
-            className="hidden min-h-[40px] items-center gap-1.5 rounded-lg border border-neutral-700/80 bg-neutral-850 px-2.5 py-1 text-xs font-medium text-neutral-200 sm:inline-flex"
+            className="hidden min-h-[40px] items-center gap-1.5 rounded-lg border border-neutral-700/80 bg-neutral-850 px-2.5 py-1 text-xs font-medium text-neutral-200 md:inline-flex"
             aria-label={t('app.profileAria', { name: displayRangerName })}
           >
             <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
@@ -366,6 +303,9 @@ function App() {
 
             {showOverflowMenu ? (
               <div className="absolute right-0 top-12 z-50 w-52 rounded-xl border border-neutral-700 bg-neutral-900 p-1.5 text-white shadow-2xl space-y-1">
+                <div className="lg:hidden">
+                  <LanguageSwitcher variant="header" />
+                </div>
                 <button
                   type="button"
                   onClick={() => {
@@ -396,19 +336,18 @@ function App() {
                 >
                   ⚖️ {t('app.ethicsLegal')}
                 </button>
-                {demoMode ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowOverflowMenu(false)
-                      dispatch({ type: 'RESET_DEMO' })
-                      setRunTour(true)
-                    }}
-                    className="w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-amber-300 hover:bg-neutral-800"
-                  >
-                    🔄 {t('app.resetDemo')}
-                  </button>
-                ) : null}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowOverflowMenu(false)
+                    dispatch({ type: 'RESET_DEMO' })
+                    setRunTour(false)
+                    setMobileTab('map')
+                  }}
+                  className="w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-amber-300 hover:bg-neutral-800"
+                >
+                  🔄 {t('app.resetDemo')}
+                </button>
                 <div className="my-1 border-t border-neutral-800" />
                 <button
                   type="button"
@@ -420,46 +359,11 @@ function App() {
                 >
                   🏠 {t('app.landingPage')}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowOverflowMenu(false)
-                    setAdding(false)
-                    setShowAuthPage(true)
-                    void signOut()
-                  }}
-                  className="w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-red-400 hover:bg-neutral-800 hover:text-red-300"
-                >
-                  🚪 {t('app.signOut')}
-                </button>
               </div>
             ) : null}
           </div>
         </nav>
       </header>
-
-      {demoMode && !serverReachable ? (
-        <div className="flex items-center gap-2 border-b border-amber-300 bg-amber-100 px-4 py-1.5 text-xs font-semibold text-amber-900">
-          {t('app.serverUnreachableBanner')}
-        </div>
-      ) : null}
-      {!demoMode && state.notPersisted ? (
-        <div className="flex items-center gap-2 border-b border-amber-300 bg-amber-100 px-4 py-1.5 text-xs font-semibold text-amber-900">
-          {t('app.notSavedBanner')}
-        </div>
-      ) : null}
-      {!demoMode && state.inTutorial ? (
-        <div className="flex items-center justify-between border-b border-emerald-400 bg-emerald-900 px-4 py-1.5 text-xs font-semibold text-emerald-100">
-          <span>{t('app.tutorialBanner')}</span>
-          <button
-            type="button"
-            onClick={handleFinishTour}
-            className="rounded bg-emerald-800 px-2 py-0.5 text-[11px] font-bold text-white hover:bg-emerald-700"
-          >
-            {t('app.exitTutorial')}
-          </button>
-        </div>
-      ) : null}
 
       <div className="relative z-10 isolate">
         <OperationsBar />
@@ -485,7 +389,7 @@ function App() {
             dispatch({ type: 'SET_RAIL_TAB', tab: 'alerts' })
           }}
           className={`flex-1 rounded-md py-2 text-xs font-bold transition-all ${
-            mobileTab === 'alerts'
+            mobileTab === 'alerts' && state.railTab === 'alerts'
               ? 'bg-emerald-700 text-white shadow-2xs'
               : 'text-neutral-700 hover:bg-neutral-300/80'
           }`}
@@ -499,7 +403,7 @@ function App() {
             dispatch({ type: 'SET_RAIL_TAB', tab: 'team' })
           }}
           className={`flex-1 rounded-md py-2 text-xs font-bold transition-all ${
-            mobileTab === 'team'
+            (mobileTab === 'team' || (mobileTab === 'alerts' && state.railTab === 'team'))
               ? 'bg-emerald-700 text-white shadow-2xs'
               : 'text-neutral-700 hover:bg-neutral-300/80'
           }`}
@@ -533,7 +437,7 @@ function App() {
         {/* Right: Tabbed Sidebar (Alerts / Team) */}
         <div
           className={
-            mobileTab === 'alerts' || mobileTab === 'team'
+            mobileTab !== "map"
               ? 'flex min-h-0 flex-1 flex-col border-t border-neutral-300 bg-white md:h-auto md:w-[360px] lg:w-[390px] md:flex-none md:shrink-0 md:border-l md:border-t-0'
               : 'hidden md:flex md:h-auto md:w-[360px] lg:w-[390px] md:flex-none md:shrink-0 md:flex-col md:border-l md:border-neutral-300 md:bg-white'
           }

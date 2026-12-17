@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useGahm } from '../store/storeContext'
-import { useI18n } from '../i18n/I18nContext'
+import { useI18n } from '../i18n/context'
+import { formatEventTime } from '../engine/geo'
 import { LOCALE_IDS } from '../i18n'
 import { riskLevelLabel, speciesName, statusLabel } from '../i18n/helpers'
 import { filterEvents, sortedEvents } from '../store/selectors'
@@ -12,16 +13,6 @@ const STATUS_COLORS: Record<string, string> = {
   escalated: 'bg-red-100 text-red-800',
   dismissed: 'bg-neutral-200 text-neutral-700',
   resolved: 'bg-emerald-100 text-emerald-800',
-}
-
-function fmtTime(iso: string, locale: string) {
-  const d = new Date(iso)
-  return d.toLocaleString(locale, {
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
 }
 
 function AlertList() {
@@ -96,7 +87,7 @@ function AlertList() {
                 <span>·</span>
                 <span>{e.distance_to_farm_km.toFixed(1)} km</span>
                 <span>·</span>
-                <span>{fmtTime(e.timestamp, LOCALE_IDS[lang])}</span>
+                <span>{formatEventTime(e.timestamp, LOCALE_IDS[lang])}</span>
               </div>
             </button>
           )

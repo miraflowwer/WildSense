@@ -1,62 +1,98 @@
-# GAHM — Documentation Index
+<h1 align="center">WildSense</h1>
+<p align="center"><strong>Which wildlife sighting needs a ranger’s attention first?</strong></p>
+<p align="center">
+  <a href="#second-place-at-ai4good"><img alt="Second place at AI4Good Incubator 2026" src="https://img.shields.io/badge/AI4Good_2026-2nd_place-f5c451?style=for-the-badge&amp;labelColor=153d36"></a>
+  <a href="https://miraflowwer.github.io/WildSense/"><img alt="Try the live demo" src="https://img.shields.io/badge/Try_the_live_demo-08785e?style=for-the-badge"></a>
+  <a href="https://miraflowwer.github.io/WildSense/walkthrough/"><img alt="Watch with sound, 1 minute 23 seconds" src="https://img.shields.io/badge/Watch_with_sound-1m_23s-216186?style=for-the-badge"></a>
+</p>
 
-This is the documentation index for the **GAHM demo app** — an AI-powered
-wildlife conflict risk engine ("weak signal detector") that turns scattered
-wildlife and environmental signals into prioritized, explainable risk alerts
-for rangers (SDG 15: Life on Land). Built for the Teens in AI — AI4Good
-Incubator 2026 Demo Day.
+Five elephants appear near Bandipur Gate at dusk. The last few sightings trace a path toward farmland. A ranger has seven other reports waiting. Should this herd move to the front of the queue?
 
-The full documentation ships with this repo in [`docs/`](docs/). It is written
-for **two audiences**: the **user** (the ranger operating the dashboard) and
-the **developer** (the people building, testing, and maintaining it). Every
-document states its audience up front. Everything is written against the actual
-code in `src/`; if a prose document ever disagrees with the code, the code wins
-(see `src/engine/config.ts`).
+**WildSense** brings those clues together on a map. It ranks sightings by the risk of conflict between people and wildlife, shows the reasons behind each score, and lets a ranger decide when to send a patrol or warn a village.
 
-## For users (rangers)
+## The hackathon walkthrough
 
-| Document | What it covers |
+[![Gabriel demonstrates the map, alert queue, risk breakdown, patrol response and simulated village warning](docs/assets/walkthrough.gif)](https://miraflowwer.github.io/WildSense/walkthrough/)
+
+[Watch the original recording with sound](https://miraflowwer.github.io/WildSense/walkthrough/) · [Download the MP4](hackathon-documentation/demo-vid.mp4) · [Try the guided demo](https://miraflowwer.github.io/WildSense/)
+
+## Second place at AI4Good
+
+**Team GAHM** (Global Actions on Habitats and Marine) built WildSense in three days at the **AI4Good Incubator 2026**, organized by [Teens in AI](https://www.teensinai.com/). More than 40 teams took part across Asia, Europe, Africa and North America. Our team placed **second**.
+
+<p align="center">
+  <a href="docs/assets/second-place.jpg"><img src="docs/assets/second-place.jpg" width="540" alt="The award announcement names Team GAHM (Wildsense) as the second-place winner."></a>
+</p>
+
+### Meet Team GAHM
+
+| Team member | Role |
 | --- | --- |
-| [`docs/overview.md`](docs/overview.md) | The product in plain language: what GAHM does, why it matters, the workflow, what is real vs. demo |
-| [`docs/methodology.md`](docs/methodology.md) | Scientific methodology: 4 ingested telemetry layers, 7-signal mathematical formulation, empirical Indian surveys, and academic bibliography |
-| [`docs/user-guide.md`](docs/user-guide.md) | Operating the dashboard: sign-in, reading alerts, taking action, SMS warnings, recording outcomes |
-| [`docs/demo-script.md`](docs/demo-script.md) | The under-one-minute demo walkthrough + talking points (for presenters) |
-| [`docs/ethics.md`](docs/ethics.md) | Ethics & responsible AI — privacy, bias, transparency, human oversight, Indian legal compliance |
+| [Gabriel L.](https://github.com/miraflowwer) | Technical Lead |
+| Harima K. | Project Lead |
+| Mathew M. | Prototype Lead |
 
-## For developers
+**Gabriel’s technical contribution.** I led the implementation of WildSense, from scoring incoming sightings to building the map and ranger dashboard. One design decision shaped the whole project. A ranger should be able to question the ranking. That meant showing exactly how much each clue contributed and flagging missing information alongside the score.
 
-| Document | What it covers |
-| --- | --- |
-| [`docs/architecture.md`](docs/architecture.md) | Stack, module map, boot and runtime data flow, lazy loading, layout constraints |
-| [`docs/risk-algorithm.md`](docs/risk-algorithm.md) | The scoring model: weights, thresholds, uncertainty penalty, worked examples |
-| [`docs/data-model.md`](docs/data-model.md) | Shared types, store state and actions, write-through persistence |
-| [`docs/auth-and-workspaces.md`](docs/auth-and-workspaces.md) | Supabase auth, offline demo mode, stay-signed-in, per-account workspaces |
-| [`docs/unified-operations.md`](docs/unified-operations.md) | Multi-ranger coordination, real-time sync, on-duty roster, in-app notifications, and DPDP §6 subscriptions |
-| [`docs/dev-workflow.md`](docs/dev-workflow.md) | Running, verifying, updating, hosting, uninstalling the app |
-| [`docs/build-optimization.md`](docs/build-optimization.md) | Production bundle chunk splitting: why, the Rolldown config, measured sizes |
-| [`docs/i18n.md`](docs/i18n.md) | Interface languages (English / Kannada / Tamil): scope, catalog structure, per-account preference, adding strings |
-| [`docs/guided-tour-and-branding.md`](docs/guided-tour-and-branding.md) | Why the guided tour could stall on real clicks, the lockdown/spotlight fixes, headless verification, and the WildSense-vs-GAHM naming split |
+<!-- Add the approved certificate at docs/assets/incubator-certificate.pdf when available. -->
 
-## Quick orientation
+## Follow the elephant alert
 
-- **The product**: a risk-prioritization workflow — the engine estimates
-  conflict likelihood from weak, scattered signals and surfaces only the events
-  that need a ranger's attention. GAHM recommends; the ranger decides.
-- **The stack**: React 19 + TypeScript + Vite 8 + Tailwind CSS v4 + Leaflet
-  (OpenStreetMap tiles), with optional Supabase auth and persistence.
-- **Quickstart**:
-  1. Open terminal inside `app/` and run `npm install`.
-  2. Run `npm run dev` and open `http://localhost:5173`.
-  3. Click **Try the demo** on the sign-in screen to launch the EVT-1042 scenario.
-- **TUI launcher (Windows)**: instead of typing npm commands, run [`gahm.bat`](gahm.bat) — a
-  text-menu helper that launches the demo at `http://localhost:5173`, installs/checks
-  dependencies, runs the verify gate, updates (verify + commit + push), or uninstalls. It
-  locates the app folder whether you double-click it inside `app/` or one level above.
+Open [WildSense](https://miraflowwer.github.io/WildSense/) and choose **Guided demo**. You can start immediately without an account or installation.
 
-## Team GAHM
+1. **Follow the herd.** Select **EVT-1042** and trace its recent movements toward farmland.
+2. **Read the two numbers.** The simulated detector reports **91% confidence** in the sighting. WildSense assigns **87/100** for conflict risk. That score tells the ranger how urgently to review the alert. It does not predict an 87% chance of conflict.
+3. **Choose a response.** Acknowledge the alert, assign a patrol and preview a message for Hangala. No message leaves your browser.
 
-Developed by **Team GAHM** for the Teens in AI — AI4Good Incubator 2026:
+[![The current dashboard shows the herd’s trail, the alert queue and the points behind the score of 87](docs/assets/dashboard.png)](https://miraflowwer.github.io/WildSense/)
 
-- **Harima K.** — Project Lead
-- **Mathew M.** — Prototype Lead
-- **Gabriel L.** — Technical Lead
+Try **EVT-1045** next. Missing movement data and low confidence cost it 13 points. The warning shows why a ranger should still check it. Use the **…** menu to reset or replay the tour.
+
+## Inside the prototype
+
+[![React](https://img.shields.io/badge/React-142e3c?logo=react)](src/App.tsx)
+[![TypeScript](https://img.shields.io/badge/TypeScript-24599a?logo=typescript&logoColor=white)](src/engine/riskEngine.ts)
+[![Leaflet](https://img.shields.io/badge/Leaflet-356d32?logo=leaflet&logoColor=white)](src/lib/scenarioMap.ts)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-085975?logo=tailwindcss)](src/components/AlertPanel.tsx)
+[![Vite](https://img.shields.io/badge/Vite-5840ac?logo=vite&logoColor=white)](vite.config.ts)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-20262d?logo=github)](.github/workflows/pages.yml)
+
+The recording shows the hackathon build. The archived demo runs entirely in your browser with eight fictional sightings, an illustrated map and simulated patrols. The dashboard supports English, Kannada and Tamil. The tour is in English.
+
+```mermaid
+flowchart LR
+  A[Sample sightings] --> B[Seven scoring rules]
+  B --> C[Ranked alerts]
+  C --> D[Map and ranger review]
+  D --> E[Patrol and SMS preview]
+  D <--> F[Team view in another tab]
+```
+
+- [How the score works](docs/risk-engine.md) walks through the arithmetic behind an alert.
+- [Architecture](docs/architecture.md) explains how two tabs share updates without a server.
+- [Research and ethics](docs/research-and-ethics.md) covers the limits of the simulated detections and scoring rules. The system has no field validation.
+
+## Run it on your computer
+
+The [live demo](https://miraflowwer.github.io/WildSense/) is the easiest way to explore. To work with the code, install [Git](https://git-scm.com/downloads) and [Node.js 22](https://nodejs.org/en/download) (22.18 or later in the 22.x series). Node includes npm.
+
+**Get your first copy.** Open Terminal or PowerShell and run these commands.
+
+```sh
+git clone https://github.com/miraflowwer/WildSense.git
+cd WildSense
+```
+
+**Start the app.** Choose one of the following methods. Open the local address printed in the terminal. Press Ctrl+C to stop.
+
+| Package manager | Install dependencies | Start WildSense | Check and build |
+| --- | --- | --- | --- |
+| npm | `npm ci` | `npm run dev` | `npm run verify` |
+| [pnpm](https://pnpm.io/installation) | `pnpm install --frozen-lockfile` | `pnpm dev` | `pnpm run verify` |
+
+**Update an existing copy.** From your WildSense folder, save your work and run the following commands. Then repeat the install and start steps above.
+
+```sh
+git switch main
+git pull --ff-only origin main
+```

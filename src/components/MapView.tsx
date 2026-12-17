@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import { addScenarioMap } from '../lib/scenarioMap'
 import { useGahm } from '../store/storeContext'
-import { useI18n } from '../i18n/I18nContext'
+import { useI18n } from '../i18n/context'
 import { riskLevelLabel, speciesName } from '../i18n/helpers'
 import { filterEvents } from '../store/selectors'
 import { zones, farmZones, communities, sensors, riskLevelColor } from '../data/demoData'
@@ -121,11 +122,7 @@ export default function MapView() {
     const map = L.map(el)
     mapRef.current = map
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    }).addTo(map)
+    addScenarioMap(map)
 
     const staticGroup = L.layerGroup().addTo(map)
     const detectionsGroup = L.layerGroup().addTo(map)
@@ -213,11 +210,9 @@ export default function MapView() {
         <span className="font-semibold text-emerald-900">{t('map.realVillages')}</span>
         {t('map.caption')}
       </div>
-      {state.mode === 'demo' && (
         <div className="pointer-events-none absolute right-3 top-3 z-[1000] rounded-md border border-neutral-700 bg-neutral-900/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-300 shadow-sm backdrop-blur-xs">
           {t('map.demoData')}
         </div>
-      )}
     </div>
   )
 }

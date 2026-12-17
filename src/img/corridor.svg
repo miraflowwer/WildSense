@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4000" height="2000" viewBox="0 0 4000 2000" preserveAspectRatio="none">
+  <defs>
+    <pattern id="fields" width="146" height="124" patternUnits="userSpaceOnUse" patternTransform="rotate(-21)">
+      <rect width="146" height="124" fill="#f4f0df"/>
+      <path fill="#e8e8cc" d="M0 0h60v47H0zM63 49h82v31H63zM26 83h33v39H26z"/>
+      <path fill="#eee6c9" d="M0 49h60v31H0zM63 0h40v47H63zM63 83h82v39H63z"/>
+      <path stroke="#fff" stroke-width="2" d="M0 81h146M61 0v124M0 0v124"/>
+    </pattern>
+    <pattern id="forest" width="48" height="40" patternUnits="userSpaceOnUse">
+      <rect width="48" height="40" fill="#c9e4bd"/>
+      <path fill="none" stroke="#a1cd9c" d="m7 14 3-5 3 5m-3-5v8m18 16 3-5 3 5m-3-5v8"/>
+    </pattern>
+    <path id="roads" d="M1100 325 Q1680 500 1820 727T2120 970L2182 1012Q2250 1080 2164 1188T2130 1620M2680 508L2320 805L2182 1012L2060 1060L1960 1200L1420 1460M2140 420L2090 709L2230 884L2182 1012L2470 990L2650 1210M2330 1450L2300 1240L2164 1188L2124 1100L1880 950L1760 1010L1520 870"/>
+  </defs>
+  <rect width="4000" height="2000" fill="url(#fields)"/>
+  <path fill="url(#forest)" d="M0 0H1470L1710 470L1640 570L1820 640L1860 775L2010 830L1980 922L2100 945L2170 1020L2090 1130L2200 1280L1960 1285L1640 1540L1350 1450L1260 1850H0Z"/>
+  <path fill="#b2daa5" d="M1400 824L1580 640L1860 870L1810 980L1940 950L2100 1050L2030 1160L1780 1310L1450 1150Z"/>
+  <path fill="url(#forest)" d="M2080 500L2350 530L2320 630L2220 670ZM2320 1050L2450 1020L2510 1110L2350 1190L2220 1140ZM1970 1400L2240 1280L2570 1360V2000H1710Z"/>
+  <g fill="none" stroke="#90cce7" stroke-width="5">
+    <path d="M820 980Q1450 580 1720 768T1870 743Q1900 700 2030 736T2430 685T2960 694"/>
+    <path d="M1250 1530Q1820 1030 1970 1150T2210 1130T2440 1220T2860 990"/>
+  </g>
+  <path fill="#96d0e9" d="M1730 762L1800 777L1760 720L1830 774L1870 750L1890 712L1880 770L1830 806L1810 820L1816 793Z"/>
+  <g fill="none" stroke-linejoin="round">
+    <use href="#roads" stroke="#d4b897" stroke-width="6"/>
+    <use href="#roads" stroke="#fff7dc" stroke-width="4"/>
+  </g>
+  <g text-anchor="middle" font-family="sans-serif" font-style="italic" font-size="17" fill="#50704a" letter-spacing="2">
+    <text x="1670" y="920">Nagarhole</text>
+    <text x="1990" y="1020">Bandipur</text>
+    <text x="1920" y="1240">Mudumalai</text>
+  </g>
+</svg>

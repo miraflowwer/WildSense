@@ -38,21 +38,11 @@ export interface RangerProfile {
   lastAction?: string
 }
 
-export interface Subscriber {
-  id: string
-  name: string
-  phone: string
-  community: string
-  consentGivenAt: string
-  optedOut: boolean
-}
-
 export interface CorridorActivityZone {
   zone: string
   community: string
   riskLevel: RiskLevel
   count: number
-  recentActivityAt: string
 }
 
 export interface InAppNotification {
@@ -144,7 +134,6 @@ export interface SmsReply {
 
 export interface SmsState {
   openEventId: string | null
-  sending: boolean
   sentAt: string | null
   delivered: number
   failed: number
@@ -169,14 +158,8 @@ export interface StoreState {
   kpis: Kpis
   rangerName: string
   rangerSector: string
-  lastSyncAt: string
-  mode: 'demo' | 'user'
-  notPersisted: boolean
   notifications: InAppNotification[]
   profiles: RangerProfile[]
-  subscribers: Subscriber[]
-  realEventsSnapshot?: DetectionEvent[]
-  inTutorial?: boolean
 }
 
 export type StoreAction =
@@ -184,8 +167,6 @@ export type StoreAction =
   | { type: 'SET_RAIL_TAB'; tab: 'alerts' | 'team' }
   | { type: 'TOGGLE_FILTERS'; expanded?: boolean }
   | { type: 'SET_RANGER_NAME'; name: string }
-  | { type: 'SET_RANGER_SECTOR'; sector: string }
-  | { type: 'SET_SYNC'; at: string }
   | { type: 'CONTACT_RANGER'; id: string; actor?: string }
   | { type: 'ACKNOWLEDGE'; id: string; actor?: string }
   | { type: 'MONITOR'; id: string; actor?: string }
@@ -199,20 +180,10 @@ export type StoreAction =
   | { type: 'SMS_REPLY'; text: string }
   | { type: 'SEND_ALL_CLEAR'; actor?: string }
   | { type: 'RESET_DEMO' }
-  | { type: 'SET_MODE'; mode: 'demo' | 'user' }
-  | { type: 'HYDRATE_EVENTS'; events: DetectionEvent[]; rangerName: string }
   | { type: 'ADD_EVENT'; event: DetectionEvent }
-  | { type: 'UPDATE_EVENT_REMOTE'; event: DetectionEvent }
-  | { type: 'SET_PERSISTED'; ok: boolean }
   | { type: 'RESET_EVENT_STATUS'; id: string; status: EventStatus }
   | { type: 'CLEAR_RANGER_CONTACT'; id: string }
-  | { type: 'START_TUTORIAL' }
-  | { type: 'FINISH_TUTORIAL' }
   | { type: 'ADD_NOTIFICATION'; notification: InAppNotification }
   | { type: 'MARK_NOTIFICATIONS_READ' }
   | { type: 'MARK_NOTIFICATION_READ'; id: string }
   | { type: 'CLEAR_NOTIFICATIONS' }
-  | { type: 'SET_PROFILES'; profiles: RangerProfile[] }
-  | { type: 'SET_SUBSCRIBERS'; subscribers: Subscriber[] }
-  | { type: 'REMOVE_SUBSCRIBER'; id: string }
-  | { type: 'APPEND_AUDIT_TRAIL'; eventId: string; entry: AuditTrailEntry }

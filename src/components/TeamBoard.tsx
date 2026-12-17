@@ -1,13 +1,13 @@
 import { useMemo } from 'react'
 import { useGahm } from '../store/storeContext'
-import { useI18n } from '../i18n/I18nContext'
+import { useI18n } from '../i18n/context'
 import { LOCALE_IDS } from '../i18n'
 import type { RangerProfile } from '../types'
 
 function fmtDutyTime(iso: string, locale: string) {
   try {
     const d = new Date(iso)
-    return d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })
+    return d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short' })
   } catch {
     return iso
   }

@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useGahm } from '../store/storeContext'
 import { findById } from '../store/selectors'
-import { insertSmsLog } from '../auth/api'
-import { useI18n } from '../i18n/I18nContext'
+import { useI18n } from '../i18n/context'
 import { LOCALE_IDS } from '../i18n'
 import { communities } from '../data/demoData'
 import logoImg from '../img/logo.png'
@@ -36,14 +35,11 @@ function messageFor(lang: SmsLang, zone: string): string {
   }
 }
 
-const RECIPIENTS = [
-  '+91 98450 10221 — R. Sharma',
-  '+91 98450 10334 — S. Gowda',
-  '+91 98450 10457 — A. Kumar',
-  '+91 98450 10582 — P. Naik',
-  '+91 98450 10603 — M. Hegde',
-  '+91 98450 10776 — K. Rao',
-]
+const RECIPIENTS = Array.from({ length: 6 }, (_, i) => ({
+  id: i,
+  name: 'Resident ' + (i + 1),
+  phone: '•••• •••• 0' + (i + 1),
+}))
 
 const langBtn = (active: boolean) =>
   `rounded-md px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
@@ -54,7 +50,7 @@ const langBtn = (active: boolean) =>
 
 function fmtAt(iso: string, locale: string) {
   const d = new Date(iso)
-  return d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })
+  return d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short' })
 }
 
 function SmsSimulator() {
@@ -83,28 +79,10 @@ function SmsSimulator() {
 
   const sendWarning = () => {
     dispatch({ type: 'SEND_SMS' })
-    if (state.mode === 'user' && !state.inTutorial && event) {
-      insertSmsLog({
-        eventId: event.event_id,
-        message,
-        delivered: 5,
-        failed: 1,
-        allClear: false,
-      }).catch(() => dispatch({ type: 'SET_PERSISTED', ok: false }))
-    }
   }
 
   const sendAllClear = () => {
     dispatch({ type: 'SEND_ALL_CLEAR' })
-    if (state.mode === 'user' && !state.inTutorial && event) {
-      insertSmsLog({
-        eventId: event.event_id,
-        message,
-        delivered: 0,
-        failed: 0,
-        allClear: true,
-      }).catch(() => dispatch({ type: 'SET_PERSISTED', ok: false }))
-    }
   }
 
   return (
@@ -163,56 +141,29 @@ function SmsSimulator() {
         <div className="mb-3">
           <div className="mb-1 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wide text-neutral-500">
             <span>{t('sms.recipients')} ({event.community || t('common.all')})</span>
-            {state.mode === 'user' ? (
-              <span className="text-[10px] font-normal text-neutral-400">
-                {t('sms.verifiedSubscribers')}
-              </span>
-            ) : null}
           </div>
 
-          {state.mode === 'user' && state.subscribers.filter((s) => !event.community || s.community === event.community).length === 0 ? (
-            <div className="rounded-lg border border-dashed border-neutral-300 bg-neutral-50/70 p-3 text-center text-xs text-neutral-500">
-              <p>{t('sms.noSubscribersInCommunity', { community: event.community || 'this area' })}</p>
-              <p className="mt-1 text-[11px] text-neutral-400">
-                {t('sms.subscribersSelfRegister')}
-              </p>
-            </div>
-          ) : (
             <ul className="space-y-1 rounded-lg border border-neutral-200 p-2 max-h-36 overflow-y-auto">
-              {(state.mode === 'user'
-                ? state.subscribers.filter((s) => !event.community || s.community === event.community)
-                : RECIPIENTS.map((r, i) => ({ id: `rec-${i}`, name: r.split(' — ')[1] || 'Resident', phone: r.split(' — ')[0] || r }))
-              ).map((sub) => (
+              {RECIPIENTS.map((sub) => (
                 <li key={sub.id} className="flex items-center justify-between text-xs text-neutral-700">
                   <div className="flex items-center gap-1.5 truncate">
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
                     <span className="font-mono text-neutral-500">{sub.phone}</span>
                     <span className="font-semibold text-neutral-900">— {sub.name}</span>
                   </div>
-                  {state.mode === 'user' ? (
-                    <button
-                      type="button"
-                      onClick={() => dispatch({ type: 'REMOVE_SUBSCRIBER', id: sub.id })}
-                      title={t('sms.removeSubscriber')}
-                      className="ml-2 text-[11px] text-neutral-400 hover:text-red-600 focus-visible:outline-none"
-                    >
-                      ✕
-                    </button>
-                  ) : null}
                 </li>
               ))}
             </ul>
-          )}
         </div>
 
         <button
           type="button"
           data-tour="btn-send-sms"
           onClick={sendWarning}
-          disabled={state.sms.sending}
+          disabled={Boolean(state.sms.sentAt)}
           className="w-full rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {state.sms.sending ? t('sms.sending') : t('sms.sendWarning')}
+          {state.sms.sentAt ? t('sms.sent') : t('sms.sendWarning')}
         </button>
 
         {state.sms.sentAt ? (
@@ -277,7 +228,7 @@ function SmsSimulator() {
         </div>
 
         <p className="mt-4 border-t border-neutral-100 pt-2 text-[10px] text-neutral-400">
-          {t('sms.compliance')}
+          {t('sms.simulation')}
         </p>
       </div>
     </div>

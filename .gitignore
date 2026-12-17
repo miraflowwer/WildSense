@@ -23,10 +23,11 @@ dist-ssr
 *.sln
 *.sw?
 
-# Hosting state (vercel CLI links)
-.vercel
-
-# Local secrets (see .env.example)
+# Local secrets
 .env
 .env.*
-!.env.example
+
+# Personal hackathon media. Only the walkthrough and its player belong in Git.
+hackathon-documentation/*
+!hackathon-documentation/demo-vid.mp4
+!hackathon-documentation/index.html
