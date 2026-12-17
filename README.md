@@ -56,10 +56,12 @@
 
 **Team GAHM** (Global Actions on Habitats and Marine) built WildSense in three days at the **AI4Good Incubator 2026**, organized by [Teens in AI](https://www.teensinai.com/). More than 40 teams took part across Asia, Europe, Africa, and North America, and WildSense placed **second**.
 
-<!-- Drag and drop hackathon-documentation/celebration.mp4 here in GitHub's README editor to render a native playable MP4 player -->
-<p align="center">
-  <a href="hackathon-documentation/celebration.mp4"><strong>Watch the AI4Good Incubator 2026 2nd-Place Award Celebration (MP4)</strong></a>
-</p>
+<div align="center">
+
+https://github.com/user-attachments/assets/94c4f564-63c7-405d-b609-cc6d600303e0
+
+</div>
+
 <p align="center">
   <em>AI4Good Incubator 2026 award celebration naming Team GAHM (WildSense) as second-place winner.</em>
 </p>
@@ -90,21 +92,26 @@
     </tr>
   </tbody>
 </table>
+
 <p align="center">
   <em>Team GAHM (Global Actions on Habitats and Marine) at the AI4Good Incubator 2026.</em>
 </p>
-
-<!-- Add the approved certificate at docs/assets/incubator-certificate.pdf when available. -->
 
 ---
 
 ## Walkthrough and Live Demo
 
-<!-- Drag and drop hackathon-documentation/demo-vid.mp4 here in GitHub's README editor to render a native playable MP4 player -->
+<div align="center">
+
+https://github.com/user-attachments/assets/1a36ecfd-7dd3-4987-8ba4-75889174bc6c
+
+</div>
+
 <p align="center">
   <a href="hackathon-documentation/demo-vid.mp4"><strong>Watch the Full WildSense Walkthrough Video with Audio (MP4, 1m 23s)</strong></a> ·
   <a href="https://miraflowwer.github.io/WildSense/"><strong>Open Live Demo</strong></a>
 </p>
+
 <p align="center">
   <em>Walkthrough of the WildSense map, ranked alert queue, risk score breakdown, patrol dispatch, and simulated village warning.</em>
 </p>
@@ -155,6 +162,7 @@ The [live demo](https://miraflowwer.github.io/WildSense/) runs directly in your 
     </tr>
   </tbody>
 </table>
+
 <p align="center">
   <em>Local development and verification commands for npm and pnpm.</em>
 </p>
@@ -180,6 +188,7 @@ Open [WildSense](https://miraflowwer.github.io/WildSense/) and select **Guided d
     <img src="docs/assets/dashboard.png" width="760" alt="WildSense dashboard showing the elephant herd trail, ranked alert queue, and the 87/100 risk breakdown.">
   </a>
 </p>
+
 <p align="center">
   <em>WildSense dashboard showing the Bandipur corridor map, ranked alert queue, and point-by-point risk breakdown for EVT-1042.</em>
 </p>
@@ -244,6 +253,7 @@ flowchart LR
     </tr>
   </tbody>
 </table>
+
 <p align="center">
   <em>Vertical slice organization of the WildSense frontend, tests, and documentation.</em>
 </p>
