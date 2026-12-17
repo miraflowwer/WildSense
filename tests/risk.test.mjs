@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { buildDemoState } from '../src/data/demoData.ts'
-import { computeRisk } from '../src/engine/riskEngine.ts'
+import { buildDemoState } from '../src/shared/data/demoData.ts'
+import { computeRisk } from '../src/features/alerts/engine/riskEngine.ts'
 
 test('the tour preserves the scores, warning causes and inclusive risk thresholds', () => {
   const events = buildDemoState()

@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from 'react'
-import { sortedEvents } from '../store/selectors'
-import { useGahm } from '../store/storeContext'
-import { communities } from '../data/demoData'
-import EthicsModal from './EthicsModal'
-import CommunityMapView from './CommunityMapView'
+import { sortedEvents } from '../../shared/store/selectors'
+import { useGahm } from '../../shared/store/storeContext'
+import { communities } from '../../shared/data/demoData'
+import EthicsModal from '../../shared/components/EthicsModal'
+import CommunityMapView from '../map/CommunityMapView'
 import MethodologyView from './MethodologyView'
-import logoImg from '../img/logo.png'
+import logoImg from '../../shared/img/logo.png'
 interface LandingViewProps {
   onStartTour: () => void
   onExplore: () => void

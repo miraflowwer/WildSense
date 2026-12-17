@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { addScenarioMap } from '../lib/scenarioMap'
-import { zones, farmZones, communities } from '../data/demoData'
-import { useI18n } from '../i18n/context'
-import type { ZonePolygon, FarmZone, Community } from '../types'
+import { addScenarioMap } from './scenarioMap'
+import { zones, farmZones, communities } from '../../shared/data/demoData'
+import { useI18n } from '../../shared/i18n/context'
+import type { ZonePolygon, FarmZone, Community } from '../../shared/types'
 
 interface LocationPickerProps {
   initial?: { lat: number; lng: number } | null

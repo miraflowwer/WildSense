@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { useGahm } from '../store/storeContext'
-import { useI18n } from '../i18n/context'
-import type { TKey } from '../i18n/catalog-en'
-import type { DetectionEvent } from '../types'
+import { useGahm } from '../../shared/store/storeContext'
+import { useI18n } from '../../shared/i18n/context'
+import type { TKey } from '../../shared/i18n/catalog-en'
+import type { DetectionEvent } from '../../shared/types'
 
 const ACTIONS = ['None', 'Ranger patrol', 'SMS warning', 'Both', 'Escalated'] as const
 

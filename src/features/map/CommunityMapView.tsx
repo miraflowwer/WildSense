@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { addScenarioMap } from '../lib/scenarioMap'
-import { zones, farmZones, communities, sensors } from '../data/demoData'
-import type { ZonePolygon, FarmZone, Community, Sensor, CorridorActivityZone, RiskLevel } from '../types'
+import { addScenarioMap } from './scenarioMap'
+import { zones, farmZones, communities, sensors } from '../../shared/data/demoData'
+import type { ZonePolygon, FarmZone, Community, Sensor, CorridorActivityZone, RiskLevel } from '../../shared/types'
 
 interface CommunityMapViewProps {
   corridorActivity?: CorridorActivityZone[]

@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react'
-import { useGahm } from '../store/storeContext'
-import { useI18n } from '../i18n/context'
-import { speciesName, weatherName } from '../i18n/helpers'
+import { useGahm } from '../../shared/store/storeContext'
+import { useI18n } from '../../shared/i18n/context'
+import { speciesName, weatherName } from '../../shared/i18n/helpers'
 import {
   SPECIES_IMPACT,
   WEATHER_FACTOR,
   thresholdsForZone,
-} from '../engine/config'
-import { computeRisk } from '../engine/riskEngine'
-import { distanceToCircleKm } from '../engine/geo'
-import { farmZones, nearestCommunityName } from '../data/demoData'
-import type { DetectionEvent } from '../types'
-import LocationPickerMap from './LocationPickerMap'
+} from './engine/config'
+import { computeRisk } from './engine/riskEngine'
+import { distanceToCircleKm } from './engine/geo'
+import { farmZones, nearestCommunityName } from '../../shared/data/demoData'
+import type { DetectionEvent } from '../../shared/types'
+import LocationPickerMap from '../map/LocationPickerMap'
 
 interface NewDetectionFormProps {
   onClose: () => void

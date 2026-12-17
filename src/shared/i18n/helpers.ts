@@ -1,5 +1,5 @@
 import type { Catalog } from './catalog-en'
-import { formatSpeciesName, formatWeatherName } from '../engine/config'
+import { formatSpeciesName, formatWeatherName } from '../../features/alerts/engine/config'
 import type { ContributionReason, UncertaintyWarning } from '../types'
 
 export function speciesName(cat: Catalog, species: string): string {

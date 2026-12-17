@@ -1,5 +1,5 @@
 import L from 'leaflet'
-import landscape from '../img/corridor.svg'
+import landscape from '../../shared/img/corridor.svg'
 
 // The illustration supplies context only. Scenario geometry and distances
 // come from the same coordinates as the risk engine.

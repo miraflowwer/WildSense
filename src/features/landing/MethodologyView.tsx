@@ -1,4 +1,4 @@
-import { THRESHOLDS, WEIGHTS } from '../engine/config'
+import { THRESHOLDS, WEIGHTS } from '../alerts/engine/config'
 
 const labels: Record<keyof typeof WEIGHTS, string> = {
   proximity: 'Distance to farmland',

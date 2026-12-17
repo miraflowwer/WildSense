@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { useGahm } from '../store/storeContext'
-import { useI18n } from '../i18n/context'
-import { formatEventTime } from '../engine/geo'
-import { LOCALE_IDS } from '../i18n'
+import { useGahm } from '../../shared/store/storeContext'
+import { useI18n } from '../../shared/i18n/context'
+import { formatEventTime } from './engine/geo'
+import { LOCALE_IDS } from '../../shared/i18n'
 import {
   reasonDescription,
   reasonLabel,
@@ -11,8 +11,8 @@ import {
   statusLabel,
   uncertaintyWarning,
   weatherName,
-} from '../i18n/helpers'
-import type { DetectionEvent } from '../types'
+} from '../../shared/i18n/helpers'
+import type { DetectionEvent } from '../../shared/types'
 import OutcomeForm from './OutcomeForm'
 
 const STATUS_PILL: Record<string, string> = {

@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
-import { useGahm } from '../store/storeContext'
-import { useI18n } from '../i18n/context'
-import { LOCALE_IDS } from '../i18n'
-import type { RangerProfile } from '../types'
+import { useGahm } from '../../shared/store/storeContext'
+import { useI18n } from '../../shared/i18n/context'
+import { LOCALE_IDS } from '../../shared/i18n'
+import type { RangerProfile } from '../../shared/types'
 
 function fmtDutyTime(iso: string, locale: string) {
   try {

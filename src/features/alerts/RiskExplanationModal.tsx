@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
-import { useI18n } from '../i18n/context'
-import { WEIGHTS } from '../engine/config'
-import logoImg from '../img/logo.png'
+import { useI18n } from '../../shared/i18n/context'
+import { WEIGHTS } from './engine/config'
+import logoImg from '../../shared/img/logo.png'
 
 interface RiskExplanationModalProps {
   onClose: () => void

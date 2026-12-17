@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
-import { useGahm } from '../store/storeContext'
-import { useI18n } from '../i18n/context'
-import { formatEventTime } from '../engine/geo'
-import { LOCALE_IDS } from '../i18n'
-import { riskLevelLabel, speciesName, statusLabel } from '../i18n/helpers'
-import { filterEvents, sortedEvents } from '../store/selectors'
+import { useGahm } from '../../shared/store/storeContext'
+import { useI18n } from '../../shared/i18n/context'
+import { formatEventTime } from './engine/geo'
+import { LOCALE_IDS } from '../../shared/i18n'
+import { riskLevelLabel, speciesName, statusLabel } from '../../shared/i18n/helpers'
+import { filterEvents, sortedEvents } from '../../shared/store/selectors'
 
 const STATUS_COLORS: Record<string, string> = {
   awaiting_review: 'bg-amber-100 text-amber-800',

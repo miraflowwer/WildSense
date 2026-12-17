@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { useGahm } from '../store/storeContext'
-import { findById } from '../store/selectors'
-import { useI18n } from '../i18n/context'
-import { LOCALE_IDS } from '../i18n'
-import { communities } from '../data/demoData'
-import logoImg from '../img/logo.png'
+import { useGahm } from '../../shared/store/storeContext'
+import { findById } from '../../shared/store/selectors'
+import { useI18n } from '../../shared/i18n/context'
+import { LOCALE_IDS } from '../../shared/i18n'
+import { communities } from '../../shared/data/demoData'
+import logoImg from '../../shared/img/logo.png'
 
 type SmsLang = 'en' | 'hi' | 'kn' | 'ta'
 

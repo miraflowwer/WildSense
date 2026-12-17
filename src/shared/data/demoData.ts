@@ -7,9 +7,9 @@ import type {
   Sensor,
   ZonePolygon,
 } from '../types'
-import { computeRisk } from '../engine/riskEngine.ts'
-import { thresholdsForZone } from '../engine/config.ts'
-import { haversineKm } from '../engine/geo.ts'
+import { computeRisk } from '../../features/alerts/engine/riskEngine.ts'
+import { thresholdsForZone } from '../../features/alerts/engine/config.ts'
+import { haversineKm } from '../../features/alerts/engine/geo.ts'
 
 export const USER = { name: 'Ranger Demo' }
 

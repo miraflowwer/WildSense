@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
 import type { ReactNode } from 'react'
-import { useGahm } from '../store/storeContext'
-import { useI18n } from '../i18n/context'
-import { riskLevelLabel, speciesName, statusLabel } from '../i18n/helpers'
-import { communities } from '../data/demoData'
-import type { FilterState } from '../types'
+import { useGahm } from '../../shared/store/storeContext'
+import { useI18n } from '../../shared/i18n/context'
+import { riskLevelLabel, speciesName, statusLabel } from '../../shared/i18n/helpers'
+import { communities } from '../../shared/data/demoData'
+import type { FilterState } from '../../shared/types'
 
 const RISK_LEVELS = ['low', 'medium', 'high']
 

@@ -1,25 +1,25 @@
 import { lazy, Suspense, useEffect, useState, useRef } from 'react'
-import { useGahm } from './store/storeContext'
-import { findById } from './store/selectors'
-import { formatUtcClock } from './engine/geo'
-import { useI18n } from './i18n/context'
-import { LOCALE_IDS } from './i18n'
-import LandingView from './components/LandingView'
-import OperationsBar from './components/OperationsBar'
-import FiltersBar from './components/FiltersBar'
-import AlertList from './components/AlertList'
-import AlertPanel from './components/AlertPanel'
-import TeamBoard from './components/TeamBoard'
-import SmsSimulator from './components/SmsSimulator'
-import DemoTour from './components/DemoTour'
-import LanguageSwitcher from './components/LanguageSwitcher'
+import { useGahm } from './shared/store/storeContext'
+import { findById } from './shared/store/selectors'
+import { formatUtcClock } from './features/alerts/engine/geo'
+import { useI18n } from './shared/i18n/context'
+import { LOCALE_IDS } from './shared/i18n'
+import LandingView from './features/landing/LandingView'
+import OperationsBar from './features/response/OperationsBar'
+import FiltersBar from './features/alerts/FiltersBar'
+import AlertList from './features/alerts/AlertList'
+import AlertPanel from './features/alerts/AlertPanel'
+import TeamBoard from './features/response/TeamBoard'
+import SmsSimulator from './features/response/SmsSimulator'
+import DemoTour from './shared/components/DemoTour'
+import LanguageSwitcher from './shared/components/LanguageSwitcher'
 
-import EthicsModal from './components/EthicsModal'
-import RiskExplanationModal from './components/RiskExplanationModal'
-import logoImg from './img/logo.png'
+import EthicsModal from './shared/components/EthicsModal'
+import RiskExplanationModal from './features/alerts/RiskExplanationModal'
+import logoImg from './shared/img/logo.png'
 
-const MapView = lazy(() => import('./components/MapView'))
-const NewDetectionForm = lazy(() => import('./components/NewDetectionForm'))
+const MapView = lazy(() => import('./features/map/MapView'))
+const NewDetectionForm = lazy(() => import('./features/alerts/NewDetectionForm'))
 
 function fmtNotificationTime(iso: string, locale: string) {
   try {

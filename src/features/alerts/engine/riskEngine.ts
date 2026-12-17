@@ -15,7 +15,7 @@ import type {
   ContributionReason,
   Uncertainty,
   UncertaintyWarning,
-} from '../types'
+} from '../../../shared/types'
 
 export interface RiskInput {
   species: string

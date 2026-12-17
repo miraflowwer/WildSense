@@ -18,7 +18,7 @@ import type {
 } from '../types'
 import { sensors, farmZones, USER } from '../data/demoData'
 import { SEED_PROFILES, SEED_NOTIFICATIONS, seedEventsWithAudit } from '../data/scenario'
-import { haversineKm } from '../engine/geo'
+import { haversineKm } from '../../features/alerts/engine/geo'
 import { StoreContext, type StoreContextValue } from './storeContext'
 
 const EMPTY_SMS: SmsState = {

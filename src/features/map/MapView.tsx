@@ -1,14 +1,14 @@
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { addScenarioMap } from '../lib/scenarioMap'
-import { useGahm } from '../store/storeContext'
-import { useI18n } from '../i18n/context'
-import { riskLevelLabel, speciesName } from '../i18n/helpers'
-import { filterEvents } from '../store/selectors'
-import { zones, farmZones, communities, sensors, riskLevelColor } from '../data/demoData'
-import type { Catalog, TKey } from '../i18n/catalog-en'
-import type { DetectionEvent, FarmZone, Community, Sensor, ZonePolygon } from '../types'
+import { addScenarioMap } from './scenarioMap'
+import { useGahm } from '../../shared/store/storeContext'
+import { useI18n } from '../../shared/i18n/context'
+import { riskLevelLabel, speciesName } from '../../shared/i18n/helpers'
+import { filterEvents } from '../../shared/store/selectors'
+import { zones, farmZones, communities, sensors, riskLevelColor } from '../../shared/data/demoData'
+import type { Catalog, TKey } from '../../shared/i18n/catalog-en'
+import type { DetectionEvent, FarmZone, Community, Sensor, ZonePolygon } from '../../shared/types'
 
 interface LatLngPoint {
   lat: number
