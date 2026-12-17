@@ -10,14 +10,17 @@
 </p>
 
 <p align="center">
-  <a href="#recognition">
-    <img alt="Second place at AI4Good Incubator 2026" src="https://img.shields.io/badge/AI4Good_2026-2nd_place-f5c451?style=for-the-badge&amp;labelColor=153d36">
-  </a>
   <a href="https://miraflowwer.github.io/WildSense/">
-    <img alt="Try Live Demo" src="https://img.shields.io/badge/Try_Live_Demo-08785e?style=for-the-badge">
+    <img alt="Try Live Demo" src="https://img.shields.io/badge/Live_Demo-Try_it_Now-16a34a?style=for-the-badge&amp;labelColor=0f172a&amp;logo=githubpages&amp;logoColor=white">
+  </a>
+</p>
+
+<p align="center">
+  <a href="#recognition">
+    <img alt="Second place at AI4Good Incubator 2026" src="https://img.shields.io/badge/AI4Good_2026-2nd_Place-ffce64?labelColor=103e32">
   </a>
   <a href="#bandipur-gate-the-problem-wildsense-solves">
-    <img alt="Languages: English, Kannada, Tamil" src="https://img.shields.io/badge/Languages-EN_%C2%B7_KN_%C2%B7_TA-216186?style=for-the-badge">
+    <img alt="Languages: English, Kannada, Tamil" src="https://img.shields.io/badge/Language-EN_%C2%B7_KN_%C2%B7_TA-14634e">
   </a>
 </p>
 
@@ -36,9 +39,6 @@
   </a>
   <a href="https://vite.dev/">
     <img alt="Vite" src="https://img.shields.io/badge/Vite-6342B5?style=for-the-badge&amp;logo=vite&amp;logoColor=white">
-  </a>
-  <a href=".github/workflows/pages.yml">
-    <img alt="GitHub Pages" src="https://img.shields.io/badge/GitHub_Pages-20262d?style=for-the-badge&amp;logo=github&amp;logoColor=white">
   </a>
 </p>
 
@@ -85,7 +85,7 @@
       <td>Coordinated research framing, corridor context, and project direction.</td>
     </tr>
     <tr>
-      <td>Mathew M.</td>
+      <td><a href="https://github.com/MelonMat21">Mathew M.</a></td>
       <td>Prototype Lead</td>
       <td>Shaped early prototype workflows, demo storytelling, and presentation.</td>
     </tr>
@@ -277,7 +277,7 @@ flowchart LR
       <td>Project Lead</td>
     </tr>
     <tr>
-      <td>Mathew M.</td>
+      <td><a href="https://github.com/MelonMat21">Mathew M.</a></td>
       <td>Prototype Lead</td>
     </tr>
   </tbody>
