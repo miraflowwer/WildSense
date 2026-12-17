@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/shared/img/logo.png" width="72" alt="WildSense logo">
+  <img src="src/shared/img/logo.png" width="160" alt="WildSense logo">
 </p>
 
 <h1 align="center">WildSense</h1>
@@ -47,7 +47,7 @@
   <a href="#walkthrough-and-live-demo">Walkthrough</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="#bandipur-gate-the-problem-wildsense-solves">About WildSense</a> ·
-  <a href="#credits">Credits &amp; FAQ</a>
+  <a href="#faq">FAQ</a>
 </p>
 
 ---
@@ -56,13 +56,12 @@
 
 **Team GAHM** (Global Actions on Habitats and Marine) built WildSense in three days at the **AI4Good Incubator 2026**, organized by [Teens in AI](https://www.teensinai.com/). More than 40 teams took part across Asia, Europe, Africa, and North America, and WildSense placed **second**.
 
+<!-- Drag and drop hackathon-documentation/celebration.mp4 here in GitHub's README editor to render a native playable MP4 player -->
 <p align="center">
-  <a href="docs/assets/second-place.jpg">
-    <img src="docs/assets/second-place.jpg" width="540" alt="The award announcement names Team GAHM (Wildsense) as the second-place winner.">
-  </a>
+  <a href="hackathon-documentation/celebration.mp4"><strong>Watch the AI4Good Incubator 2026 2nd-Place Award Celebration (MP4)</strong></a>
 </p>
 <p align="center">
-  <em>AI4Good Incubator 2026 award announcement naming Team GAHM (WildSense) as second-place winner.</em>
+  <em>AI4Good Incubator 2026 award celebration naming Team GAHM (WildSense) as second-place winner.</em>
 </p>
 
 <table align="center">
@@ -101,18 +100,13 @@
 
 ## Walkthrough and Live Demo
 
+<!-- Drag and drop hackathon-documentation/demo-vid.mp4 here in GitHub's README editor to render a native playable MP4 player -->
 <p align="center">
-  <a href="https://miraflowwer.github.io/WildSense/">
-    <img src="docs/assets/walkthrough.gif" width="720" alt="Walkthrough of the WildSense map, alert queue, risk breakdown, patrol response, and simulated village warning.">
-  </a>
+  <a href="hackathon-documentation/demo-vid.mp4"><strong>Watch the Full WildSense Walkthrough Video with Audio (MP4, 1m 23s)</strong></a> ·
+  <a href="https://miraflowwer.github.io/WildSense/"><strong>Open Live Demo</strong></a>
 </p>
 <p align="center">
   <em>Walkthrough of the WildSense map, ranked alert queue, risk score breakdown, patrol dispatch, and simulated village warning.</em>
-</p>
-
-<p align="center">
-  <a href="https://miraflowwer.github.io/WildSense/"><strong>Open Live Demo</strong></a> ·
-  <a href="hackathon-documentation/demo-vid.mp4"><strong>Download Full Walkthrough MP4 with Audio (1m 23s)</strong></a>
 </p>
 
 ---
@@ -255,36 +249,6 @@ flowchart LR
 </p>
 
 ---
-
-## Credits
-
-**Team GAHM** built WildSense during the **AI4Good Incubator 2026** (Teens in AI), finishing in **2nd place** out of more than 40 international teams.
-
-<table align="center">
-  <thead>
-    <tr>
-      <th align="left">Contributor</th>
-      <th align="left">Role</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><a href="https://github.com/miraflowwer">Gabriel L.</a></td>
-      <td>Technical Lead</td>
-    </tr>
-    <tr>
-      <td>Harima K.</td>
-      <td>Project Lead</td>
-    </tr>
-    <tr>
-      <td><a href="https://github.com/MelonMat21">Mathew M.</a></td>
-      <td>Prototype Lead</td>
-    </tr>
-  </tbody>
-</table>
-<p align="center">
-  <em>Credits for the AI4Good Incubator 2026 WildSense prototype.</em>
-</p>
 
 ## FAQ
 
